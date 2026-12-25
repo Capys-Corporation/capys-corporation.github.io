@@ -1,0 +1,79 @@
+/* Capys Corporation, GitHub page. Colours and type follow the company website. */
+@font-face{font-family:"Instrument Sans";src:url(assets/instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+:root{color-scheme:dark light;
+  --bg:#040d12;--fg:#e9f4f7;--soft:#9fb6c0;--line:#12303d;--line2:#23556a;--accent:#6fd3f2;--panel:#071c28;--panel-fg:#eaf3f5;--panel-soft:#a9c0ca;--panel-line:rgba(234,243,245,.16);--glow:rgba(31,166,207,.28);
+  --ease:cubic-bezier(.16,1,.3,1)}
+@media (prefers-color-scheme:light){:root{--bg:#eef2f1;--fg:#0a2230;--soft:#3d5260;--line:#cbd6d6;--line2:#a3b4b8;--accent:#0b7192;--panel:#0a2230;--glow:rgba(26,144,182,.2)}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+.wrap{width:100%;max-width:78rem;margin-inline:auto;padding-inline:clamp(1.125rem,.4rem + 2.8vw,2.5rem)}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+h1,h2,h3{font-variation-settings:"wdth" 78;font-stretch:78%;font-weight:600;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.4rem)}
+.skip{position:absolute;left:50%;top:-6rem;transform:translateX(-50%);background:var(--accent);color:var(--bg);padding:.75rem 1.25rem;border-radius:0 0 8px 8px;font-weight:600;z-index:9}
+.skip:focus{top:0}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.5rem}
+.brand{display:inline-flex;align-items:center;gap:.7rem;font-weight:600;text-decoration:none;min-height:44px}
+.bar nav{display:flex;gap:clamp(.9rem,2.4vw,2rem)}
+.bar nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--soft);font-size:.9375rem}
+
+.hero{position:relative;padding-block:clamp(3.5rem,9vw,7.5rem) clamp(3.5rem,8vw,6.5rem)}
+.hero h1{font-size:clamp(3.1rem,1rem + 9.2vw,8.6rem);line-height:.94;max-width:8.6em;position:relative;z-index:1}
+.lead{margin-top:clamp(1.25rem,2.4vw,2rem);max-width:35rem;font-size:clamp(1.125rem,1rem + .5vw,1.375rem);color:var(--soft);position:relative;z-index:1}
+.mark{position:absolute;right:clamp(-9rem,-4vw,-2rem);top:50%;width:min(44rem,74vw);translate:0 -50%;color:var(--accent);opacity:.3;stroke-width:.45;pointer-events:none}
+.hero::before{content:"";position:absolute;right:-10%;top:-20%;width:min(56rem,90vw);aspect-ratio:1;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
+.blades{transform-origin:100px 100px}
+
+.products{padding-block:0 clamp(5rem,10vw,8.5rem)}
+.grid{list-style:none;padding:0;margin-top:clamp(1.75rem,3.5vw,3rem);display:grid;gap:clamp(2rem,3.4vw,3.25rem) clamp(1.1rem,2.4vw,2.25rem);grid-template-columns:repeat(6,1fr)}
+.p{grid-column:span 2;display:flex;flex-direction:column}
+.p.big{grid-column:span 3}
+.p .shot{display:block;border-radius:12px;overflow:hidden;background:var(--panel);aspect-ratio:1200/630}
+.p img{display:block;width:100%;height:100%;object-fit:cover}
+.p h3{font-size:clamp(1.45rem,1.2rem + .7vw,1.9rem);margin-top:1.05rem}
+.p.big h3{font-size:clamp(1.6rem,1.2rem + 1.3vw,2.4rem)}
+.p p{color:var(--soft);margin-top:.4rem;max-width:34rem}
+.p .go{margin-top:.35rem;display:flex;flex-wrap:wrap;gap:0 1.4rem}
+.p .go a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-underline-offset:.25em;text-decoration-thickness:1px}
+.note{color:var(--fg);white-space:nowrap}
+
+.open{background:var(--panel);color:var(--panel-fg)}
+.open__in{padding-block:clamp(4rem,8vw,7rem);display:grid;gap:clamp(2rem,5vw,5rem);grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.open dl>div{padding-block:1.35rem;border-top:1px solid var(--panel-line);display:grid;grid-template-columns:12rem 1fr;gap:.35rem 1.5rem}
+.open dl>div:last-child{border-bottom:1px solid var(--panel-line)}
+.open dt{font-weight:600}
+.open dd{color:var(--panel-soft)}
+
+.tools{grid-column:1/-1;padding-bottom:clamp(1rem,3vw,2.5rem)}
+.tools ul{list-style:none;padding:0;margin-top:clamp(1.75rem,3.5vw,3rem);display:grid;gap:clamp(2rem,3.4vw,3.25rem) clamp(1.1rem,2.4vw,2.25rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
+.tools .shot{display:block;border-radius:12px;overflow:hidden;aspect-ratio:1200/630}
+.tools img{display:block;width:100%;height:100%;object-fit:cover}
+.tools h3{font-size:clamp(1.45rem,1.2rem + .7vw,1.9rem);margin-top:1.05rem}
+.tools h3 a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em;text-decoration-thickness:1px}
+.tools p{color:var(--panel-soft);max-width:34rem}
+
+.contact{padding-block:clamp(4rem,8vw,7rem) clamp(3rem,6vw,5rem)}
+.contact p{margin-top:1.25rem;max-width:44rem;color:var(--soft);font-size:1.125rem}
+.contact p a{color:var(--accent);text-underline-offset:.25em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:0 1.75rem}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+footer{border-top:1px solid var(--line);padding-block:1.75rem 2.5rem;color:var(--soft);font-size:.9375rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem 2rem}
+
+@media (hover:hover) and (pointer:fine){
+  .p img{transition:transform .5s var(--ease)} .p .shot:hover img{transform:scale(1.025)}
+  .bar nav a:hover,.brand:hover{color:var(--accent)}
+}
+.p .shot:active img{transform:scale(.985);transition-duration:.12s}
+@media (prefers-reduced-motion:no-preference){
+  .blades{animation:shutter 1.3s var(--ease) .1s both}
+  @keyframes shutter{from{transform:rotate(-60deg) scale(.86)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.p img{transition:none}}
+@media (max-width:60rem){.p,.p.big{grid-column:span 3}.p.big h3{font-size:clamp(1.45rem,1.2rem + .7vw,1.9rem)}.open__in{grid-template-columns:1fr}}
+@media (max-width:38rem){.p,.p.big{grid-column:1/-1}.open dl>div{grid-template-columns:1fr}.mark{width:118vw;right:-52vw;top:44%;opacity:.24}.bar nav a:nth-child(2){display:none}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
